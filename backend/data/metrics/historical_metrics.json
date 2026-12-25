@@ -1,0 +1,242 @@
+[
+  {
+    "timestamp": "2026-12-23T09:00:00Z",
+    "service": "payment-api",
+    "metric_name": "cpu",
+    "value": 28.0,
+    "unit": "percent",
+    "data_source": "synthetic"
+  },
+  {
+    "timestamp": "2026-12-24T09:00:00Z",
+    "service": "payment-api",
+    "metric_name": "cpu",
+    "value": 31.0,
+    "unit": "percent",
+    "data_source": "synthetic"
+  },
+  {
+    "timestamp": "2026-12-25T09:00:00Z",
+    "service": "payment-api",
+    "metric_name": "cpu",
+    "value": 96.0,
+    "unit": "percent",
+    "data_source": "synthetic"
+  },
+  {
+    "timestamp": "2026-12-23T09:00:00Z",
+    "service": "payment-api",
+    "metric_name": "memory",
+    "value": 62.0,
+    "unit": "percent",
+    "data_source": "synthetic"
+  },
+  {
+    "timestamp": "2026-12-24T09:00:00Z",
+    "service": "payment-api",
+    "metric_name": "memory",
+    "value": 65.0,
+    "unit": "percent",
+    "data_source": "synthetic"
+  },
+  {
+    "timestamp": "2026-12-25T09:00:00Z",
+    "service": "payment-api",
+    "metric_name": "memory",
+    "value": 68.0,
+    "unit": "percent",
+    "data_source": "synthetic"
+  },
+  {
+    "timestamp": "2026-12-23T09:00:00Z",
+    "service": "payment-api",
+    "metric_name": "disk",
+    "value": 70.0,
+    "unit": "percent",
+    "data_source": "synthetic"
+  },
+  {
+    "timestamp": "2026-12-24T09:00:00Z",
+    "service": "payment-api",
+    "metric_name": "disk",
+    "value": 71.0,
+    "unit": "percent",
+    "data_source": "synthetic"
+  },
+  {
+    "timestamp": "2026-12-25T09:00:00Z",
+    "service": "payment-api",
+    "metric_name": "disk",
+    "value": 72.0,
+    "unit": "percent",
+    "data_source": "synthetic"
+  },
+  {
+    "timestamp": "2026-12-23T09:00:00Z",
+    "service": "payment-api",
+    "metric_name": "request_count",
+    "value": 1200,
+    "unit": "count",
+    "data_source": "synthetic"
+  },
+  {
+    "timestamp": "2026-12-24T09:00:00Z",
+    "service": "payment-api",
+    "metric_name": "request_count",
+    "value": 1280,
+    "unit": "count",
+    "data_source": "synthetic"
+  },
+  {
+    "timestamp": "2026-12-25T09:00:00Z",
+    "service": "payment-api",
+    "metric_name": "request_count",
+    "value": 1300,
+    "unit": "count",
+    "data_source": "synthetic"
+  },
+  {
+    "timestamp": "2026-12-23T09:00:00Z",
+    "service": "payment-api",
+    "metric_name": "latency",
+    "value": 180.0,
+    "unit": "ms",
+    "data_source": "synthetic"
+  },
+  {
+    "timestamp": "2026-12-24T09:00:00Z",
+    "service": "payment-api",
+    "metric_name": "latency",
+    "value": 190.0,
+    "unit": "ms",
+    "data_source": "synthetic"
+  },
+  {
+    "timestamp": "2026-12-25T09:00:00Z",
+    "service": "payment-api",
+    "metric_name": "latency",
+    "value": 3400.0,
+    "unit": "ms",
+    "data_source": "synthetic"
+  },
+  {
+    "timestamp": "2026-12-23T09:00:00Z",
+    "service": "payment-api",
+    "metric_name": "error_rate",
+    "value": 0.4,
+    "unit": "percent",
+    "data_source": "synthetic"
+  },
+  {
+    "timestamp": "2026-12-24T09:00:00Z",
+    "service": "payment-api",
+    "metric_name": "error_rate",
+    "value": 0.5,
+    "unit": "percent",
+    "data_source": "synthetic"
+  },
+  {
+    "timestamp": "2026-12-25T09:00:00Z",
+    "service": "payment-api",
+    "metric_name": "error_rate",
+    "value": 12.0,
+    "unit": "percent",
+    "data_source": "synthetic"
+  },
+  {
+    "timestamp": "2026-12-25T09:00:00Z",
+    "service": "authentication",
+    "metric_name": "cpu",
+    "value": 34.0,
+    "unit": "percent",
+    "data_source": "synthetic"
+  },
+  {
+    "timestamp": "2026-12-25T09:00:00Z",
+    "service": "authentication",
+    "metric_name": "memory",
+    "value": 54.0,
+    "unit": "percent",
+    "data_source": "synthetic"
+  },
+  {
+    "timestamp": "2026-12-25T09:00:00Z",
+    "service": "authentication",
+    "metric_name": "disk",
+    "value": 48.0,
+    "unit": "percent",
+    "data_source": "synthetic"
+  },
+  {
+    "timestamp": "2026-12-25T09:00:00Z",
+    "service": "authentication",
+    "metric_name": "request_count",
+    "value": 860,
+    "unit": "count",
+    "data_source": "synthetic"
+  },
+  {
+    "timestamp": "2026-12-25T09:00:00Z",
+    "service": "authentication",
+    "metric_name": "latency",
+    "value": 145.0,
+    "unit": "ms",
+    "data_source": "synthetic"
+  },
+  {
+    "timestamp": "2026-12-25T09:00:00Z",
+    "service": "authentication",
+    "metric_name": "error_rate",
+    "value": 0.2,
+    "unit": "percent",
+    "data_source": "synthetic"
+  },
+  {
+    "timestamp": "2026-12-25T09:00:00Z",
+    "service": "database",
+    "metric_name": "cpu",
+    "value": 72.0,
+    "unit": "percent",
+    "data_source": "synthetic"
+  },
+  {
+    "timestamp": "2026-12-25T09:00:00Z",
+    "service": "database",
+    "metric_name": "memory",
+    "value": 82.0,
+    "unit": "percent",
+    "data_source": "synthetic"
+  },
+  {
+    "timestamp": "2026-12-25T09:00:00Z",
+    "service": "database",
+    "metric_name": "disk",
+    "value": 92.0,
+    "unit": "percent",
+    "data_source": "synthetic"
+  },
+  {
+    "timestamp": "2026-12-25T09:00:00Z",
+    "service": "database",
+    "metric_name": "request_count",
+    "value": 540,
+    "unit": "count",
+    "data_source": "synthetic"
+  },
+  {
+    "timestamp": "2026-12-25T09:00:00Z",
+    "service": "database",
+    "metric_name": "latency",
+    "value": 880.0,
+    "unit": "ms",
+    "data_source": "synthetic"
+  },
+  {
+    "timestamp": "2026-12-25T09:00:00Z",
+    "service": "database",
+    "metric_name": "error_rate",
+    "value": 6.0,
+    "unit": "percent",
+    "data_source": "synthetic"
+  }
+]
