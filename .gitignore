@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+chroma_db/
+data/
+dist/
+build/
+node_modules/
+.DS_Store
+.vscode/
