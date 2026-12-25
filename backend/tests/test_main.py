@@ -1,6 +1,6 @@
-
 """Tests for FastAPI endpoints and MCP client lifecycle."""
 
+from types import SimpleNamespace
 from unittest.mock import AsyncMock, MagicMock
 
 import pytest
@@ -8,6 +8,13 @@ from fastapi.testclient import TestClient
 
 from backend.app import main
 from backend.app.mcp.host.client import MCPServerStatus
+from backend.app.mcp.host.exceptions import (
+    MCPServerUnavailableError,
+    MCPToolExecutionError,
+    MCPToolTimeoutError,
+    UnknownServerError,
+    UnknownToolError,
+)
 
 
 @pytest.fixture
@@ -41,6 +48,17 @@ def mock_manager(monkeypatch):
     }
 
     manager.list_available_tools.return_value = [tool]
+
+    manager.call_tool = AsyncMock(
+        return_value=SimpleNamespace(
+            server_name="logs",
+            tool_name="search_logs",
+            content=[
+                {"type": "text", "text": "Found logs"}
+            ],
+            structured_content={"matches": 1},
+        )
+    )
 
     monkeypatch.setattr(
         main,
@@ -136,3 +154,127 @@ def test_mcp_manager_closed_when_startup_fails(mock_manager):
             pass
 
     mock_manager.close.assert_awaited_once()
+
+
+def test_mcp_execute_success(mock_manager):
+    """Test successful MCP tool execution."""
+
+    payload = {
+        "server_name": "logs",
+        "tool_name": "search_logs",
+        "arguments": {"query": "database error"},
+    }
+
+    with TestClient(main.app) as client:
+        response = client.post("/mcp/execute", json=payload)
+
+    assert response.status_code == 200
+
+    data = response.json()
+
+    assert data["status"] == "success"
+    assert data["server_name"] == "logs"
+    assert data["tool_name"] == "search_logs"
+    assert data["content"][0]["text"] == "Found logs"
+    assert data["structured_content"] == {"matches": 1}
+
+    mock_manager.call_tool.assert_awaited_once_with(
+        server_name="logs",
+        tool_name="search_logs",
+        arguments={"query": "database error"},
+    )
+
+
+@pytest.mark.parametrize(
+    "exception",
+    [
+        UnknownServerError("Unknown server"),
+        UnknownToolError("Unknown tool"),
+    ],
+)
+def test_mcp_execute_not_found(mock_manager, exception):
+    """Test unknown server and tool return HTTP 404."""
+
+    mock_manager.call_tool.side_effect = exception
+
+    payload = {
+        "server_name": "logs",
+        "tool_name": "search_logs",
+        "arguments": {},
+    }
+
+    with TestClient(main.app) as client:
+        response = client.post("/mcp/execute", json=payload)
+
+    assert response.status_code == 404
+
+
+def test_mcp_execute_server_unavailable(mock_manager):
+    """Test unavailable MCP server returns HTTP 503."""
+
+    mock_manager.call_tool.side_effect = MCPServerUnavailableError(
+        "Server unavailable"
+    )
+
+    payload = {
+        "server_name": "logs",
+        "tool_name": "search_logs",
+        "arguments": {},
+    }
+
+    with TestClient(main.app) as client:
+        response = client.post("/mcp/execute", json=payload)
+
+    assert response.status_code == 503
+
+
+def test_mcp_execute_timeout(mock_manager):
+    """Test MCP tool timeout returns HTTP 504."""
+
+    mock_manager.call_tool.side_effect = MCPToolTimeoutError(
+        "Tool execution timed out"
+    )
+
+    payload = {
+        "server_name": "logs",
+        "tool_name": "search_logs",
+        "arguments": {},
+    }
+
+    with TestClient(main.app) as client:
+        response = client.post("/mcp/execute", json=payload)
+
+    assert response.status_code == 504
+
+
+def test_mcp_execute_failure(mock_manager):
+    """Test MCP tool execution failure returns HTTP 502."""
+
+    mock_manager.call_tool.side_effect = MCPToolExecutionError(
+        "Tool execution failed"
+    )
+
+    payload = {
+        "server_name": "logs",
+        "tool_name": "search_logs",
+        "arguments": {},
+    }
+
+    with TestClient(main.app) as client:
+        response = client.post("/mcp/execute", json=payload)
+
+    assert response.status_code == 502
+
+
+def test_mcp_execute_invalid_request(mock_manager):
+    """Test invalid MCP execution request returns HTTP 422."""
+
+    payload = {
+        "server_name": "logs",
+        "arguments": {},
+    }
+
+    with TestClient(main.app) as client:
+        response = client.post("/mcp/execute", json=payload)
+
+    assert response.status_code == 422
