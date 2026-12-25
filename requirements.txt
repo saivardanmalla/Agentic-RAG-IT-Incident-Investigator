@@ -10,6 +10,7 @@ langchain-chroma
 chromadb
 sentence-transformers
 rank-bm25
+mcp<2
 langgraph
 httpx
 requests
