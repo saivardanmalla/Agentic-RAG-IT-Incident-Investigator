@@ -1,0 +1,112 @@
+﻿[
+  {
+    "incident_id": "INC001",
+    "title": "Payment API HTTP 500 errors",
+    "description": "Checkout requests returned HTTP 500 errors after a deployment. Database connections increased and the connection pool capacity was exhausted.",
+    "service": "Payment API",
+    "severity": "high",
+    "root_cause": "Database connection pool exhaustion caused by insufficient pool capacity under increased request traffic.",
+    "resolution": "Adjusted the database connection pool capacity, optimized connection handling, and verified checkout requests.",
+    "status": "resolved",
+    "created_at": "2025-01-14T09:32:00Z"
+  },
+  {
+    "incident_id": "INC002",
+    "title": "Database query latency increased",
+    "description": "Customer dashboard requests experienced slow database responses and timeouts during peak traffic.",
+    "service": "Database",
+    "severity": "high",
+    "root_cause": "Unoptimized database queries and missing indexes increased query execution time.",
+    "resolution": "Added appropriate indexes, optimized slow queries, and verified database response times.",
+    "status": "resolved",
+    "created_at": "2025-01-18T11:15:00Z"
+  },
+  {
+    "incident_id": "INC003",
+    "title": "Authentication login failures",
+    "description": "Users were unable to log in because authentication requests intermittently returned HTTP 401 and 500 responses.",
+    "service": "Authentication Service",
+    "severity": "high",
+    "root_cause": "An expired authentication signing key caused token validation failures.",
+    "resolution": "Rotated the signing key, updated service configuration, and verified login and token validation.",
+    "status": "resolved",
+    "created_at": "2025-02-03T07:45:00Z"
+  },
+  {
+    "incident_id": "INC004",
+    "title": "Redis cache connection failures",
+    "description": "Application requests experienced increased latency when Redis cache connections became unavailable.",
+    "service": "Redis Cache",
+    "severity": "medium",
+    "root_cause": "Redis connection limits were reached because idle connections were not released correctly.",
+    "resolution": "Corrected connection cleanup, adjusted connection limits, and verified cache availability.",
+    "status": "resolved",
+    "created_at": "2025-02-12T14:20:00Z"
+  },
+  {
+    "incident_id": "INC005",
+    "title": "API gateway request timeouts",
+    "description": "Multiple backend API requests timed out while passing through the API gateway.",
+    "service": "API Gateway",
+    "severity": "high",
+    "root_cause": "Gateway timeout settings were lower than the response time of dependent backend services.",
+    "resolution": "Reviewed timeout configuration, optimized backend response handling, and tested gateway requests.",
+    "status": "resolved",
+    "created_at": "2025-03-01T10:05:00Z"
+  },
+  {
+    "incident_id": "INC006",
+    "title": "Background job processing delays",
+    "description": "Scheduled background jobs remained queued for an extended period and delayed report generation.",
+    "service": "Background Worker",
+    "severity": "medium",
+    "root_cause": "Worker capacity was insufficient for the increased job queue volume.",
+    "resolution": "Increased worker capacity, tuned queue processing, and verified job completion.",
+    "status": "resolved",
+    "created_at": "2025-03-09T16:40:00Z"
+  },
+  {
+    "incident_id": "INC007",
+    "title": "Monitoring metrics unavailable",
+    "description": "Monitoring dashboards stopped displaying current application metrics from several services.",
+    "service": "Monitoring Service",
+    "severity": "medium",
+    "root_cause": "The metrics collection process stopped scraping configured service endpoints.",
+    "resolution": "Corrected scrape configuration, restarted collection, and verified metric availability.",
+    "status": "resolved",
+    "created_at": "2025-03-15T08:30:00Z"
+  },
+  {
+    "incident_id": "INC008",
+    "title": "File storage upload failures",
+    "description": "Users encountered failed file uploads and intermittent storage service errors.",
+    "service": "File Storage",
+    "severity": "high",
+    "root_cause": "The storage volume reached its configured capacity and could not accept additional files.",
+    "resolution": "Expanded available storage, removed approved temporary files, and verified upload operations.",
+    "status": "resolved",
+    "created_at": "2025-04-02T12:10:00Z"
+  },
+  {
+    "incident_id": "INC009",
+    "title": "Network service packet loss",
+    "description": "Application services experienced intermittent communication failures and increased network latency.",
+    "service": "Network Infrastructure",
+    "severity": "high",
+    "root_cause": "Network interface congestion caused packet loss between application services.",
+    "resolution": "Resolved network congestion, reviewed interface capacity, and verified service connectivity.",
+    "status": "resolved",
+    "created_at": "2025-04-11T06:55:00Z"
+  },
+  {
+    "incident_id": "INC010",
+    "title": "Application memory utilization spike",
+    "description": "Application response times increased and service instances restarted after memory utilization reached critical levels.",
+    "service": "Application Server",
+    "severity": "critical",
+    "root_cause": "An application memory leak caused continuously increasing memory consumption.",
+    "resolution": "Fixed the memory leak, deployed the corrected application, and monitored memory utilization.",
+    "status": "resolved",
+    "created_at": "2025-04-20T18:25:00Z"
+  }
+]

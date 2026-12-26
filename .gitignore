@@ -1,4 +1,4 @@
-.venv/
+﻿.venv/
 __pycache__/
 *.py[cod]
 .env
@@ -6,7 +6,7 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 chroma_db/
-data/
+/data/
 dist/
 build/
 node_modules/
